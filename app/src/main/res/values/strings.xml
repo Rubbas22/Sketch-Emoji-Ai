@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Emoji Sketch AI Fixed</string>
+    <string name="draw_instruction">Draw a face, then tap Recognize Emoji.</string>
+    <string name="loading_model">Loading offline model…</string>
+    <string name="model_ready">AI ready.</string>
+</resources>

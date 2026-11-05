@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_background">#F5F6FC</color>
+    <color name="ink">#1E2141</color>
+    <color name="muted">#77819B</color>
+    <color name="purple">#6A43E4</color>
+    <color name="purple_dark">#5034B5</color>
+    <color name="chip_border">#E4E0FC</color>
+</resources>

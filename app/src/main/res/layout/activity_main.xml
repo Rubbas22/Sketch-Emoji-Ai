@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:id="@+id/mainScroll" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/page_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="30dp">
+
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="✦  AI SKETCH LAB" android:textSize="12sp" android:textStyle="bold"
+            android:textColor="@color/purple" android:letterSpacing="0.12" />
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Emoji Sketch AI"
+            android:textColor="@color/ink" android:textSize="31sp" android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Draw a face. Let AI guess the feeling."
+            android:textColor="@color/muted" android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1"
+                android:gravity="center" android:layout_marginEnd="5dp"
+                android:background="@drawable/chip_background" android:text="😊  Happy" android:textSize="12sp"
+                android:textColor="@color/purple_dark" />
+            <TextView android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1"
+                android:gravity="center" android:layout_marginEnd="5dp"
+                android:background="@drawable/chip_background" android:text="😢  Sad" android:textSize="12sp"
+                android:textColor="@color/purple_dark" />
+            <TextView android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1"
+                android:gravity="center" android:layout_marginEnd="5dp"
+                android:background="@drawable/chip_background" android:text="😮  Wow" android:textSize="12sp"
+                android:textColor="@color/purple_dark" />
+            <TextView android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1"
+                android:gravity="center" android:background="@drawable/chip_background"
+                android:text="😐  Calm" android:textSize="12sp" android:textColor="@color/purple_dark" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:background="@drawable/card_background"
+            android:elevation="3dp" android:padding="13dp" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingLeft="5dp" android:paddingTop="4dp" android:paddingBottom="13dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="YOUR CANVAS"
+                    android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.08"
+                    android:textColor="@color/muted" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="32×32 AI INPUT" android:textSize="10sp" android:textColor="@color/purple" />
+            </LinearLayout>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="310dp"
+                android:background="@drawable/canvas_background">
+                <com.example.emojisketchai.EmojiDrawingView
+                    android:id="@+id/sketchCanvas"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:contentDescription="Drawing canvas for emoji face sketches" />
+            </FrameLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+                <Button android:id="@+id/undoButton" style="@style/UtilityButton"
+                    android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:text="↶ Undo" />
+                <Button android:id="@+id/clearButton" style="@style/UtilityButton"
+                    android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:text="✕ Clear" />
+                <Button android:id="@+id/exampleButton" style="@style/UtilityButton"
+                    android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1.5"
+                    android:text="◉ Example" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button android:id="@+id/predictButton"
+            android:layout_width="match_parent" android:layout_height="58dp"
+            android:layout_marginTop="16dp" android:background="@drawable/primary_button"
+            android:backgroundTint="@null" android:text="✦  RECOGNIZE EMOJI"
+            android:textAllCaps="false" android:textStyle="bold" android:textSize="16sp"
+            android:textColor="@android:color/white" />
+        <TextView android:id="@+id/engineStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:gravity="center"
+            android:text="Starting AI engine…" android:textStyle="bold"
+            android:textColor="@color/purple_dark" android:textSize="13sp" />
+        <Button android:id="@+id/retryButton" style="@style/UtilityButton"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:layout_marginTop="7dp" android:text="Retry TensorFlow Lite" />
+        <TextView android:id="@+id/statusText" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:gravity="center" android:text="Loading AI model…"
+            android:textColor="@color/muted" android:textSize="13sp" />
+
+        <LinearLayout android:id="@+id/resultCard"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:orientation="vertical"
+            android:padding="20dp" android:background="@drawable/card_background"
+            android:elevation="3dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="AI PREDICTION" android:textColor="@color/purple"
+                android:textSize="12sp" android:letterSpacing="0.12" android:textStyle="bold" />
+            <TextView android:id="@+id/predictionSymbol"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:gravity="center"
+                android:text="😊" android:textSize="72sp" />
+            <TextView android:id="@+id/predictionName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:text="Happy" android:textSize="25sp"
+                android:textStyle="bold" android:textColor="@color/ink" />
+            <TextView android:id="@+id/confidenceText"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:layout_marginTop="5dp"
+                android:text="0.0% model confidence" android:textColor="@color/muted"
+                android:textSize="13sp" />
+            <ProgressBar android:id="@+id/confidenceBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="9dp"
+                android:layout_marginTop="15dp" android:max="100"
+                android:progressTint="@color/purple"
+                android:progressBackgroundTint="@color/chip_border" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="19dp" android:text="All predictions"
+                android:textColor="@color/ink" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/rank1" style="@style/RankLine" />
+            <TextView android:id="@+id/rank2" style="@style/RankLine" />
+            <TextView android:id="@+id/rank3" style="@style/RankLine" />
+            <TextView android:id="@+id/rank4" style="@style/RankLine" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:gravity="center"
+            android:text="🔒 Your sketches remain on this phone. AI inference is offline."
+            android:textColor="@color/muted" android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

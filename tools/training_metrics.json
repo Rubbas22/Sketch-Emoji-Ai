@@ -1,0 +1,23 @@
+{
+  "dataset": "synthetic sketches generated in tools/train_and_export.py",
+  "classes": [
+    "happy",
+    "sad",
+    "surprised",
+    "neutral"
+  ],
+  "size": 32,
+  "train_examples": 6336,
+  "validation_examples": 864,
+  "validation_accuracy_synthetic": 0.9711,
+  "layers": [
+    1024,
+    128,
+    48,
+    4
+  ],
+  "format": "TFLite FlatBuffer v3, float32, FULLY_CONNECTED/RELU/SOFTMAX",
+  "file_size_bytes": 551952,
+  "seed": 20261030,
+  "note": "Validation accuracy only measures randomly generated synthetic sketches. Hand-drawn performance not established."
+}
